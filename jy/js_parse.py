@@ -108,12 +108,30 @@ def _extract_obj_name(x: AstNode, /):
         return f"{object_name}.{property_name}"
 
 
+class _Undefined:
+    """The default of a parameter whose default only JavaScript can compute.
+
+    It is written ``undefined`` in a call, which makes JavaScript use its own default.
+    """
+
+    def __repr__(self):
+        return "undefined"
+
+
+_UNDEFINED = _Undefined()
+
+
+def _literal_or_undefined(x: AstNode, /):
+    is_literal = x.type == "Literal" and not x.regex
+    return x.value if is_literal else _UNDEFINED
+
+
 @if_none_output_raise_unknown_type("to extract params from")
 def _extract_params(x: AstNode, /):
     if x.type == "Identifier":
         return dict(name=x.name)
     elif x.type == "AssignmentPattern":
-        return dict(name=x.left.name, default=x.right.value)
+        return dict(name=x.left.name, default=_literal_or_undefined(x.right))
 
 
 def extract_js_func_params(params_list):
@@ -135,7 +153,8 @@ def extract_func_name_and_params(ast_node: AstNode):
             list(extract_js_func_params(x.right.params)),
         )
     elif x.type == "VariableDeclarator":
-        yield x.id.name, list(extract_js_func_params(x.init.params))
+        if x.init and x.init.params is not None:  # else it is not a function
+            yield x.id.name, list(extract_js_func_params(x.init.params))
     elif x.type == "VariableDeclaration":
         # Here we may have several declarations, so we use yield from
         yield from chain.from_iterable(
@@ -143,6 +162,13 @@ def extract_func_name_and_params(ast_node: AstNode):
         )
     elif x.type == "ExpressionStatement":
         yield from extract_func_name_and_params(x.expression)
+    elif x.type in ("ExportNamedDeclaration", "ExportDefaultDeclaration"):
+        exported = x.declaration
+        is_nameless = (
+            exported and exported.type == "FunctionDeclaration" and not exported.id
+        )
+        if exported and not is_nameless:
+            yield from extract_func_name_and_params(exported)
 
 
 def func_name_and_params_pairs(js_code: str, *, encoding=None):
@@ -171,6 +197,11 @@ def func_name_and_params_pairs(js_code: str, *, encoding=None):
     ...         {'name': 'x'}
     ...     ])
     ... ]
+
+    A default that is not a literal is left to JavaScript: it shows as ``undefined``.
+
+    >>> list(func_name_and_params_pairs("export function f(a, b=[], c=a.size) {}"))
+    [('f', [{'name': 'a'}, {'name': 'b', 'default': undefined}, {'name': 'c', 'default': undefined}])]
 
     """
     ast_script = parse_js(js_code, encoding=encoding)
@@ -295,12 +326,14 @@ def replace_ids_in_code(
 
     replaced = {}
 
-    # Generate a unique ID
+    # One new ID per old ID, so that the HTML, CSS and JS still refer to the same element
     def unique_id(match):
         old_id = match.group(1)
-        new_id = old_id + "_" + str(uuid.uuid4()).replace("-", "")[:8]
-        replaced[old_id] = new_id
-        return match.group(0).replace(old_id, new_id)
+        if old_id not in replaced:
+            replaced[old_id] = old_id + "_" + str(uuid.uuid4()).replace("-", "")[:8]
+        before = code[match.start() : match.start(1)]
+        after = code[match.end(1) : match.end()]
+        return before + replaced[old_id] + after
 
     # Replace all IDs in the code
     for pattern in patterns:

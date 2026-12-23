@@ -7,7 +7,11 @@ from keyword import iskeyword
 
 from dol.signatures import Sig
 
-from jy.js_parse import dflt_py_to_js_value_trans, func_name_and_params_pairs
+from jy.js_parse import (
+    _UNDEFINED,
+    dflt_py_to_js_value_trans,
+    func_name_and_params_pairs,
+)
 
 
 # TODO: Add value transformer (routing). For example, booleans, True->true
@@ -20,7 +24,8 @@ def _js_func_call(
     **kwargs,
 ):
     _kwargs = __sig.map_arguments(args, kwargs, apply_defaults=__apply_defaults)
-    inputs = map(__value_trans, _kwargs.values())
+    # A default left to JavaScript is not a Python value: value_trans doesn't get it
+    inputs = (v if v is _UNDEFINED else __value_trans(v) for v in _kwargs.values())
     inputs = ", ".join(map(str, inputs))
     return __func_call_template.format(inputs=inputs)
 
