@@ -82,6 +82,6 @@ Name: func1, Kind: function
 * **Return type:**
   [`Iterator`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterator)[[`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]]]
 
-### jy.ts_parse.parse_ts_with_oa(ts_code, , schema_name='parsed_ts', strict=False, model='gpt-4o', extra_context='')
+### jy.ts_parse.parse_ts_with_oa(ts_code, `*`, schema_name='parsed_ts', strict=False, model='gpt-4o', extra_context='')
 
 Parse TypeScript code using the OpenAI API.

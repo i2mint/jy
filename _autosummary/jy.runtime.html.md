@@ -38,7 +38,7 @@ Bases: [`RuntimeError`](https://docs.python.org/3/builtins/exceptions.html#Runti
 
 The JS call failed (non-zero exit); the message carries stderr.
 
-### *class* jy.runtime.NodeRuntime(js_code='', , prelude='', node='node', timeout=60)
+### *class* jy.runtime.NodeRuntime(js_code='', `*`, prelude='', node='node', timeout=60)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -55,7 +55,7 @@ The full program run for one call.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### *class* jy.runtime.PlaywrightRuntime(js_code='', , url=None, browser='chromium', headless=True, timeout=60)
+### *class* jy.runtime.PlaywrightRuntime(js_code='', `*`, url=None, browser='chromium', headless=True, timeout=60)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 

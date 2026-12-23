@@ -13,7 +13,7 @@ General utils
 |----------------------------------------------------------------------------------------|-----------------------|
 | [`mk_js_files`](#jy.util.mk_js_files)                           |                       |
 
-### *class* jy.util.JsFiles(\*args, delete_func=None, write_open_kwargs=None, write_func=None, \*\*kwargs)
+### *class* jy.util.JsFiles(\*args, delete_func=None, write_open_kwargs=None, write_func=None, atomic=False, \*\*kwargs)
 
 Bases: `Store`
 

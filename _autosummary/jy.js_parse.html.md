@@ -62,7 +62,7 @@ Extract the body of a function definition from its code
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### jy.js_parse.func_name_and_params_pairs(js_code, , encoding=None)
+### jy.js_parse.func_name_and_params_pairs(js_code, `*`, encoding=None)
 
 Get `(name, params)` pairs of function definitions extracted from `js_code`.
 
@@ -89,6 +89,13 @@ Get `(name, params)` pairs of function definitions extracted from `js_code`.
 ...         {'name': 'x'}
 ...     ])
 ... ]
+```
+
+A default that is not a literal is left to JavaScript: it shows as `undefined`.
+
+```pycon
+>>> list(func_name_and_params_pairs("export function f(a, b=[], c=a.size) {}"))
+[('f', [{'name': 'a'}, {'name': 'b', 'default': undefined}, {'name': 'c', 'default': undefined}])]
 ```
 
 ### jy.js_parse.parse_js(js_code, encoding=None, \*, ingress=<function <lambda>>, egress=<function <lambda>>)
@@ -148,7 +155,7 @@ This need was noticed and discussed in: [https://github.com/i2mint/jy/discussion
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)]
 
-### jy.js_parse.variable_declarations_pairs(src, , encoding=None)
+### jy.js_parse.variable_declarations_pairs(src, `*`, encoding=None)
 
 Yield `(name, value)` pairs for the top-level variable declarations in JS.
 

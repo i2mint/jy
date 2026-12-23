@@ -1,36 +1,36 @@
 {
   "schema_version": 1,
-  "built_at": "2026-11-24T01:33:06Z",
+  "built_at": "2026-12-23T16:39:26Z",
   "package": {
     "name": "jy",
-    "version": "0.1.23",
+    "version": "0.1.24",
     "display_name": "jy",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "a238f1512bef214a99e1ee1b4aae5cdf3c25f4cf",
-    "short_commit": "a238f15",
+    "commit": "806e208ba8af3453e46787fbf63c60a5d01fe4b3",
+    "short_commit": "806e208",
     "branch": "main",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/i2mint/jy",
-    "commit_url": "https://github.com/i2mint/jy/commit/a238f1512bef214a99e1ee1b4aae5cdf3c25f4cf",
+    "commit_url": "https://github.com/i2mint/jy/commit/806e208ba8af3453e46787fbf63c60a5d01fe4b3",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "i2mint/jy",
-    "sha": "a238f1512bef214a99e1ee1b4aae5cdf3c25f4cf",
+    "sha": "806e208ba8af3453e46787fbf63c60a5d01fe4b3",
     "sha_in_history": true,
     "ref": "refs/heads/main",
     "ref_name": "main",
-    "run_id": "45305659893",
-    "run_url": "https://github.com/i2mint/jy/actions/runs/45305659893",
+    "run_id": "51383983944",
+    "run_url": "https://github.com/i2mint/jy/actions/runs/51383983944",
     "server_url": "https://github.com"
   },
   "tools": {
-    "epythet": "0.2.25",
+    "epythet": "0.2.29",
     "sphinx": "9.1.1",
     "docutils": "0.22.4",
     "python": "3.12.16"
@@ -60,14 +60,16 @@
   },
   "pypi": {
     "checked": true,
-    "latest": "0.1.23",
-    "relation": "same",
+    "latest": "0.1.25",
+    "relation": "behind",
     "error": null
   },
-  "reproduce": "git clone https://github.com/i2mint/jy && cd jy\ngit checkout a238f1512bef214a99e1ee1b4aae5cdf3c25f4cf\npip install \"epythet==0.2.25\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/i2mint/jy && cd jy\ngit checkout 806e208ba8af3453e46787fbf63c60a5d01fe4b3\npip install \"epythet==0.2.29\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
-    "aligned": true,
-    "notes": []
+    "aligned": false,
+    "notes": [
+      "The documented version (0.1.24) is behind the latest release on PyPI (0.1.25): `pip install jy` gives newer code than these docs describe."
+    ]
   }
 }

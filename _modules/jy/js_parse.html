@@ -27,8 +27,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -36,12 +36,12 @@
     <link rel="stylesheet" type="text/css" href="../../_static/epythet.css?v=5afcb159" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=20522496"></script>
+    <script src="../../_static/documentation_options.js?v=ebdbb45b"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.23" />
+  <meta name="docsearch:version" content="0.1.24" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -820,12 +820,30 @@ window.runMermaid = runMermaid;</script>
         <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">object_name</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">property_name</span><span class="si">}</span><span class="s2">"</span>
 
 
+<span class="k">class</span><span class="w"> </span><span class="nc">_Undefined</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The default of a parameter whose default only JavaScript can compute.</span>
+
+<span class="sd">    It is written ``undefined`` in a call, which makes JavaScript use its own default.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">"undefined"</span>
+
+
+<span class="n">_UNDEFINED</span> <span class="o">=</span> <span class="n">_Undefined</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_literal_or_undefined</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">AstNode</span><span class="p">,</span> <span class="o">/</span><span class="p">):</span>
+    <span class="n">is_literal</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"Literal"</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">x</span><span class="o">.</span><span class="n">regex</span>
+    <span class="k">return</span> <span class="n">x</span><span class="o">.</span><span class="n">value</span> <span class="k">if</span> <span class="n">is_literal</span> <span class="k">else</span> <span class="n">_UNDEFINED</span>
+
+
 <span class="nd">@if_none_output_raise_unknown_type</span><span class="p">(</span><span class="s2">"to extract params from"</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">_extract_params</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">AstNode</span><span class="p">,</span> <span class="o">/</span><span class="p">):</span>
     <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"Identifier"</span><span class="p">:</span>
         <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">x</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
-    <span class="k">elif</span> <span class="n">x</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"AssignmentPattern"</span><span class="p">:</span>
-        <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">x</span><span class="o">.</span><span class="n">left</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">x</span><span class="o">.</span><span class="n">right</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">x</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"AssignmentPattern"</span> <span class="ow">and</span> <span class="n">x</span><span class="o">.</span><span class="n">left</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"Identifier"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">x</span><span class="o">.</span><span class="n">left</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">_literal_or_undefined</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">right</span><span class="p">))</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">extract_js_func_params</span><span class="p">(</span><span class="n">params_list</span><span class="p">):</span>
@@ -849,14 +867,22 @@ window.runMermaid = runMermaid;</script>
             <span class="nb">list</span><span class="p">(</span><span class="n">extract_js_func_params</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">right</span><span class="o">.</span><span class="n">params</span><span class="p">)),</span>
         <span class="p">)</span>
     <span class="k">elif</span> <span class="n">x</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"VariableDeclarator"</span><span class="p">:</span>
-        <span class="k">yield</span> <span class="n">x</span><span class="o">.</span><span class="n">id</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">extract_js_func_params</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">init</span><span class="o">.</span><span class="n">params</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">init</span> <span class="ow">and</span> <span class="n">x</span><span class="o">.</span><span class="n">init</span><span class="o">.</span><span class="n">params</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>  <span class="c1"># else it is not a function</span>
+            <span class="k">yield</span> <span class="n">x</span><span class="o">.</span><span class="n">id</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">extract_js_func_params</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">init</span><span class="o">.</span><span class="n">params</span><span class="p">))</span>
     <span class="k">elif</span> <span class="n">x</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"VariableDeclaration"</span><span class="p">:</span>
         <span class="c1"># Here we may have several declarations, so we use yield from</span>
         <span class="k">yield from</span> <span class="n">chain</span><span class="o">.</span><span class="n">from_iterable</span><span class="p">(</span>
             <span class="nb">map</span><span class="p">(</span><span class="n">extract_func_name_and_params</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">declarations</span><span class="p">)</span>
         <span class="p">)</span>
     <span class="k">elif</span> <span class="n">x</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"ExpressionStatement"</span><span class="p">:</span>
-        <span class="k">yield from</span> <span class="n">extract_func_name_and_params</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">expression</span><span class="p">)</span></div>
+        <span class="k">yield from</span> <span class="n">extract_func_name_and_params</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">expression</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">x</span><span class="o">.</span><span class="n">type</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"ExportNamedDeclaration"</span><span class="p">,</span> <span class="s2">"ExportDefaultDeclaration"</span><span class="p">):</span>
+        <span class="n">exported</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">declaration</span>
+        <span class="n">is_nameless</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">exported</span> <span class="ow">and</span> <span class="n">exported</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"FunctionDeclaration"</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">exported</span><span class="o">.</span><span class="n">id</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">exported</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">is_nameless</span><span class="p">:</span>
+            <span class="k">yield from</span> <span class="n">extract_func_name_and_params</span><span class="p">(</span><span class="n">exported</span><span class="p">)</span></div>
 
 
 
@@ -888,6 +914,11 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">    ...         {'name': 'x'}</span>
 <span class="sd">    ...     ])</span>
 <span class="sd">    ... ]</span>
+
+<span class="sd">    A default that is not a literal is left to JavaScript: it shows as ``undefined``.</span>
+
+<span class="sd">    &gt;&gt;&gt; list(func_name_and_params_pairs("export function f(a, b=[], c=a.size) {}"))</span>
+<span class="sd">    [('f', [{'name': 'a'}, {'name': 'b', 'default': undefined}, {'name': 'c', 'default': undefined}])]</span>
 
 <span class="sd">    """</span>
     <span class="n">ast_script</span> <span class="o">=</span> <span class="n">parse_js</span><span class="p">(</span><span class="n">js_code</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="n">encoding</span><span class="p">)</span>
@@ -1021,12 +1052,14 @@ window.runMermaid = runMermaid;</script>
 
     <span class="n">replaced</span> <span class="o">=</span> <span class="p">{}</span>
 
-    <span class="c1"># Generate a unique ID</span>
+    <span class="c1"># One new ID per old ID, so that the HTML, CSS and JS still refer to the same element</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">unique_id</span><span class="p">(</span><span class="n">match</span><span class="p">):</span>
         <span class="n">old_id</span> <span class="o">=</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-        <span class="n">new_id</span> <span class="o">=</span> <span class="n">old_id</span> <span class="o">+</span> <span class="s2">"_"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">uuid</span><span class="o">.</span><span class="n">uuid4</span><span class="p">())</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"-"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)[:</span><span class="mi">8</span><span class="p">]</span>
-        <span class="n">replaced</span><span class="p">[</span><span class="n">old_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">new_id</span>
-        <span class="k">return</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">old_id</span><span class="p">,</span> <span class="n">new_id</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">old_id</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">replaced</span><span class="p">:</span>
+            <span class="n">replaced</span><span class="p">[</span><span class="n">old_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">old_id</span> <span class="o">+</span> <span class="s2">"_"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">uuid</span><span class="o">.</span><span class="n">uuid4</span><span class="p">())</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"-"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)[:</span><span class="mi">8</span><span class="p">]</span>
+        <span class="n">before</span> <span class="o">=</span> <span class="n">code</span><span class="p">[</span><span class="n">match</span><span class="o">.</span><span class="n">start</span><span class="p">()</span> <span class="p">:</span> <span class="n">match</span><span class="o">.</span><span class="n">start</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span>
+        <span class="n">after</span> <span class="o">=</span> <span class="n">code</span><span class="p">[</span><span class="n">match</span><span class="o">.</span><span class="n">end</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="p">:</span> <span class="n">match</span><span class="o">.</span><span class="n">end</span><span class="p">()]</span>
+        <span class="k">return</span> <span class="n">before</span> <span class="o">+</span> <span class="n">replaced</span><span class="p">[</span><span class="n">old_id</span><span class="p">]</span> <span class="o">+</span> <span class="n">after</span>
 
     <span class="c1"># Replace all IDs in the code</span>
     <span class="k">for</span> <span class="n">pattern</span> <span class="ow">in</span> <span class="n">patterns</span><span class="p">:</span>
@@ -1063,8 +1096,8 @@ window.runMermaid = runMermaid;</script>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1076,7 +1109,7 @@ window.runMermaid = runMermaid;</script>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

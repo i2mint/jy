@@ -11,4 +11,5 @@ jy.test
    :recursive:
 
    test_bridge
+   test_js_defaults_and_ids
    test_js_parse
