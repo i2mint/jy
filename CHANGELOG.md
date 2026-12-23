@@ -6,6 +6,10 @@ The format is inspired by [Keep a Changelog](https://keepachangelog.com/);
 each section corresponds to a git version tag (which is also the release
 published to PyPI). Entries are commit subjects and PR titles, verbatim.
 
+## [0.1.25] - 2026-12-23
+
+- Leave computed defaults to JS, find exported functions, one new id per id ([#13](https://github.com/i2mint/jy/pull/13))
+
 ## [0.1.17] - 2024-12-03
 
 ### Added
