@@ -51,6 +51,12 @@ def test_exported_functions_are_found(capsys):
     assert capsys.readouterr().out == ""
 
 
+@pytest.mark.parametrize("param", ["{x, y} = {}", "[x] = []", "{x, y}"])
+def test_a_function_with_a_destructured_parameter_does_not_hide_the_others(param):
+    js = add_js_funcs(f"function foo(a) {{}}\nexport function bar({param}) {{}}")
+    assert list(vars(js)) == ["foo"]
+
+
 def test_each_id_has_one_replacement():
     code = """
     <div id="a"></div> <div id="id"></div>

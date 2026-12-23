@@ -130,7 +130,7 @@ def _literal_or_undefined(x: AstNode, /):
 def _extract_params(x: AstNode, /):
     if x.type == "Identifier":
         return dict(name=x.name)
-    elif x.type == "AssignmentPattern":
+    elif x.type == "AssignmentPattern" and x.left.type == "Identifier":
         return dict(name=x.left.name, default=_literal_or_undefined(x.right))
 
 
